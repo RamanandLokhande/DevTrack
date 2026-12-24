@@ -21,9 +21,6 @@ DevTrack is a full-stack MERN project and issue management application designed 
 - Version Control: Git and GitHub
 
 ## Local Development
-
-Install dependencies separately in the client and server directories using `npm install`.
-
 Create environment configuration files using the provided `.env.example` files.
 
 Start the backend using `npm run dev` inside the server directory.
