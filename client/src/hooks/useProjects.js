@@ -34,18 +34,33 @@ export function useDeleteProject() {
   return useMutation({
     mutationFn: (id) => projectApi.remove(id),
 
-    onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: ["projects"],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: ["dashboard"],
-        }),
-      ]);
+   onSuccess: async () => {
+  await Promise.all([
+    queryClient.invalidateQueries({
+      queryKey: ["projects"],
+    }),
 
-      toast.success("Project deleted successfully");
-    },
+    queryClient.invalidateQueries({
+      queryKey: ["project"],
+    }),
+
+    queryClient.invalidateQueries({
+      queryKey: ["tasks"],
+    }),
+
+    queryClient.invalidateQueries({
+      queryKey: ["task"],
+    }),
+
+    queryClient.invalidateQueries({
+      queryKey: ["dashboard"],
+    }),
+  ]);
+
+  toast.success(
+    "Project and associated tasks deleted successfully"
+  );
+},
 
     onError: (error) => {
       toast.error(

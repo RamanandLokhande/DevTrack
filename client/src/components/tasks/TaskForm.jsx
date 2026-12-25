@@ -27,6 +27,7 @@ export default function TaskForm({
   task = null,
   defaultType = "Task",
   defaultStatus = "To Do",
+  lockType = false,
   onSuccess,
   onCancel,
 }) {
@@ -150,16 +151,16 @@ export default function TaskForm({
           Task title *
         </label>
 
-        <input
-          id="task-title"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          placeholder="Enter task title"
-          maxLength={150}
-          disabled={isLoading}
-          className={inputClass}
-        />
+     <input
+  id="task-title"
+  name="title"
+  value={formData.title}
+  onChange={handleChange}
+  placeholder="Enter task title"
+  maxLength={150}
+  disabled={isLoading}
+  className={inputClass}
+/>
 
         {errors.title && (
           <p className="mt-1 text-xs text-red-500">
@@ -248,17 +249,17 @@ export default function TaskForm({
             Type
           </label>
 
-          <select
+         <select
             id="task-type"
             name="type"
             value={formData.type}
             onChange={handleChange}
-            disabled={isLoading}
+            disabled={isLoading || lockType}
             className={inputClass}
-          >
+         >
             <option value="Task">Task</option>
             <option value="Bug">Bug</option>
-            <option value="Feature">Feature</option>
+           <option value="Feature">Feature</option>
           </select>
         </div>
 
