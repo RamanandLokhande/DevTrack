@@ -498,13 +498,24 @@ The backend must remain running.
 
 ![Mobile Interface](docs/screenshots/mobile.png)
 
+
 ## AI-Assisted Development
 
-Code0 was used through the VS Code extension with OpenRouter during development.
+Code0 was used through the Visual Studio Code extension with OpenRouter to assist the development of DevTrack.
 
-The OpenRouter free-tier request limit interrupted continued usage. Development subsequently continued using manual implementation and additional AI-assisted development tools.
+The primary Code0 activities included:
 
-Detailed Code0 activities, independent verification and outcomes will be documented before final submission.
+- Code review and implementation improvement
+- Debugging and error resolution
+- Frontend development assistance
+
+During development, the OpenRouter free-tier request limit was reached. Development continued through manual implementation and additional AI-assisted development tools.
+
+The final application was independently evaluated through functional testing, automated API integration testing, dependency audits, linting and production builds.
+
+For detailed activities, representative prompts, challenges, verification results and key learnings, refer to the following documentation:
+
+[Code0 AI-Assisted Development Experience](docs/CODE0_EXPERIENCE.md)
 
 ## Known Limitations
 
