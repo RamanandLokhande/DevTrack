@@ -1,4 +1,5 @@
 const Project = require("../models/Project");
+const Task = require("../models/Task");
 
 const allowedFields = [
   "name",
@@ -136,7 +137,7 @@ exports.updateProject = async (req, res) => {
 // DELETE PROJECT
 exports.deleteProject = async (req, res) => {
   try {
-    const project = await Project.findOneAndDelete({
+    const project = await Project.findOne({
       _id: req.params.id,
       owner: req.user._id,
     });
@@ -148,11 +149,19 @@ exports.deleteProject = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    const deletedTasks = await Task.deleteMany({
+      project: project._id,
+      owner: req.user._id,
+    });
+
+    await project.deleteOne();
+
+    return res.status(200).json({
       success: true,
-      message: "Project deleted successfully",
+      message: "Project and associated tasks deleted successfully",
+      deletedTasks: deletedTasks.deletedCount,
     });
   } catch (error) {
-    handleError(res, error);
+    return handleError(res, error);
   }
 };

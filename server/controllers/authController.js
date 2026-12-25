@@ -3,11 +3,15 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { validationResult } = require("express-validator");
 
+
 const generateToken = (userId) => {
   return jwt.sign(
-    { id: userId },
+    { id: userId.toString() },
     process.env.JWT_SECRET,
-    { expiresIn: "1d" }
+    {
+      expiresIn: "1d",
+      algorithm: "HS256",
+    }
   );
 };
 

@@ -1,24 +1,49 @@
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
 const User = require("../models/User");
 
 const protect = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const match = authHeader?.match(/^Bearer\s+(\S+)$/i);
+
+  if (!match) {
     return res.status(401).json({
       success: false,
       message: "Authentication required",
     });
   }
 
+  let decoded;
+
   try {
-    const token = authHeader.split(" ")[1];
+    decoded = jwt.verify(
+      match[1],
+      process.env.JWT_SECRET,
+      {
+        algorithms: ["HS256"],
+    }
+  );
+  } catch {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired token",
+    });
+  }
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
+  if (
+    !decoded ||
+    typeof decoded !== "object" ||
+    typeof decoded.id !== "string" ||
+    !mongoose.isValidObjectId(decoded.id)
+  ) {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid authentication token",
+    });
+  }
 
+  try {
     req.user = await User.findById(decoded.id)
       .select("-password");
 
@@ -29,12 +54,9 @@ const protect = async (req, res, next) => {
       });
     }
 
-    next();
+    return next();
   } catch (error) {
-    return res.status(401).json({
-      success: false,
-      message: "Invalid or expired token",
-    });
+    return next(error);
   }
 };
 
